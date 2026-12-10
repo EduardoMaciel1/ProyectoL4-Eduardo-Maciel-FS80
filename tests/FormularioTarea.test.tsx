@@ -33,6 +33,8 @@ describe('FormularioTarea', () => {
         expect(onCrear).toHaveBeenCalledWith({
             titulo: 'Estudiar TypeScript',
             descripcion: 'Repasar generics',
+            prioridad: 'media',
+            fechaVencimiento: null,
         });
         expect(inputTitulo).toHaveValue('');
         expect(inputDescripcion).toHaveValue('');
