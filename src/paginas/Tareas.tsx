@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { useTareas } from '../hooks/useTareas';
 import { cerrarSesion } from '../servicios/authServicio';
+import { enviarResumenTareas } from '../servicios/resumenTareasServicio';
 import { FormularioTarea } from '../componentes/FormularioTarea';
 import { ListaTareas } from '../componentes/ListaTareas';
 import { Sidebar } from '../componentes/Sidebar';
@@ -15,6 +16,9 @@ export function Tareas() {
         const temaGuardado = localStorage.getItem('focusflow-tema');
         return temaGuardado === 'oscuro' ? 'oscuro' : 'claro';
     });
+    const [enviandoResumen, setEnviandoResumen] = useState(false);
+    const [mensajeResumen, setMensajeResumen] = useState('');
+    const [errorResumen, setErrorResumen] = useState(false);
 
     useEffect(() => {
         localStorage.setItem('focusflow-tema', tema);
@@ -52,6 +56,29 @@ export function Tareas() {
         navigate('/login', { replace: true });
     }
 
+    async function manejarEnviarResumen() {
+        if (!usuario) return;
+
+        setEnviandoResumen(true);
+        setMensajeResumen('');
+        setErrorResumen(false);
+
+        try {
+            const idToken = await usuario.getIdToken();
+            await enviarResumenTareas(idToken);
+            setMensajeResumen('Te enviamos el resumen a tu correo.');
+        } catch (error) {
+            setErrorResumen(true);
+            setMensajeResumen(
+                error instanceof Error
+                    ? error.message
+                    : 'No se pudo enviar el resumen. Inténtalo nuevamente.'
+            );
+        } finally {
+            setEnviandoResumen(false);
+        }
+    }
+
     const nombreUsuario =
         usuario?.displayName?.trim() ||
         usuario?.email?.split('@')[0] ||
@@ -72,10 +99,30 @@ export function Tareas() {
                         <p>Organizá tus tareas, prioridades y avances del día.</p>
                     </div>
 
-                    <div className="header-badge">
-                        <span>{estadisticas.completadas} de {estadisticas.total} completadas</span>
+                    <div className="header-actions">
+                        <button
+                            className="btn-secondary"
+                            type="button"
+                            onClick={manejarEnviarResumen}
+                            disabled={enviandoResumen || cargando || !usuario?.email}
+                            aria-busy={enviandoResumen}
+                        >
+                            {enviandoResumen ? 'Enviando resumen...' : 'Enviar resumen por email'}
+                        </button>
+                        <div className="header-badge">
+                            <span>{estadisticas.completadas} de {estadisticas.total} completadas</span>
+                        </div>
                     </div>
                 </header>
+
+                {mensajeResumen && (
+                    <p
+                        className={`email-status${errorResumen ? ' email-status--error' : ''}`}
+                        role={errorResumen ? 'alert' : 'status'}
+                    >
+                        {mensajeResumen}
+                    </p>
+                )}
 
                 <section className="dashboard-stats" aria-label="Resumen de tareas">
                     <article className="stat-card stat-card--total">
