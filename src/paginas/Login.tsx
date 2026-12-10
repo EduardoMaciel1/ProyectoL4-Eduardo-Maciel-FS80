@@ -46,48 +46,76 @@ export function Login() {
     }
 
     return (
-        <main>
-            <h1>Iniciar sesión</h1>
+        <main className="auth-page">
+            <section className="auth-card">
+                <div className="auth-brand">MateCode</div>
+                <h1 className="auth-title">Iniciar sesión</h1>
 
-            <form onSubmit={manejarSubmit} noValidate>
-                <div>
-                    <label htmlFor="login-email">Correo electrónico</label>
-                    <input
-                        id="login-email"
-                        type="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
+                <form className="auth-form" onSubmit={manejarSubmit} noValidate>
+                    <div className="form-group">
+                        <label className="form-label" htmlFor="login-email">
+                            Correo electrónico
+                        </label>
+                        <input
+                            id="login-email"
+                            type="email"
+                            className="form-input"
+                            placeholder="tu@correo.com"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            disabled={enviando}
+                            autoComplete="email"
+                        />
+                    </div>
+
+                    <div className="form-group">
+                        <label className="form-label" htmlFor="login-password">
+                            Contraseña
+                        </label>
+                        <input
+                            id="login-password"
+                            type="password"
+                            className="form-input"
+                            placeholder="••••••••"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            disabled={enviando}
+                            autoComplete="current-password"
+                        />
+                    </div>
+
+                    {error && (
+                        <p className="auth-error" role="alert">
+                            {error}
+                        </p>
+                    )}
+
+                    <button
+                        type="submit"
+                        className="btn-primary"
                         disabled={enviando}
-                        autoComplete="email"
-                    />
+                    >
+                        {enviando ? 'Ingresando...' : 'Ingresar'}
+                    </button>
+                </form>
+
+                <div className="auth-divider">
+                    <span>o</span>
                 </div>
 
-                <div>
-                    <label htmlFor="login-password">Contraseña</label>
-                    <input
-                        id="login-password"
-                        type="password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        disabled={enviando}
-                        autoComplete="current-password"
-                    />
-                </div>
-
-                {error && <p role="alert">{error}</p>}
-
-                <button type="submit" disabled={enviando}>
-                    {enviando ? 'Ingresando...' : 'Ingresar'}
+                <button
+                    type="button"
+                    className="btn-secondary auth-google-btn"
+                    onClick={manejarGoogle}
+                    disabled={enviando}
+                >
+                    Continuar con Google
                 </button>
-            </form>
 
-            <button type="button" onClick={manejarGoogle} disabled={enviando}>
-                Continuar con Google
-            </button>
-
-            <p>
-                ¿No tenés cuenta? <Link to="/registro">Registrate</Link>
-            </p>
+                <p className="auth-footer">
+                    ¿No tenés cuenta? <Link to="/registro">Registrate</Link>
+                </p>
+            </section>
         </main>
     );
 }

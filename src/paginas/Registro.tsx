@@ -52,60 +52,92 @@ export function Registro() {
     }
 
     return (
-        <main>
-            <h1>Crear cuenta</h1>
+        <main className="auth-page">
+            <section className="auth-card">
+                <div className="auth-brand">MateCode</div>
+                <h1 className="auth-title">Crear cuenta</h1>
 
-            <form onSubmit={manejarSubmit} noValidate>
-                <div>
-                    <label htmlFor="registro-email">Correo electrónico</label>
-                    <input
-                        id="registro-email"
-                        type="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
+                <form className="auth-form" onSubmit={manejarSubmit} noValidate>
+                    <div className="form-group">
+                        <label className="form-label" htmlFor="registro-email">
+                            Correo electrónico
+                        </label>
+                        <input
+                            id="registro-email"
+                            type="email"
+                            className="form-input"
+                            placeholder="tu@correo.com"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            disabled={enviando}
+                            autoComplete="email"
+                        />
+                    </div>
+
+                    <div className="form-group">
+                        <label className="form-label" htmlFor="registro-password">
+                            Contraseña
+                        </label>
+                        <input
+                            id="registro-password"
+                            type="password"
+                            className="form-input"
+                            placeholder="••••••••"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            disabled={enviando}
+                            autoComplete="new-password"
+                        />
+                    </div>
+
+                    <div className="form-group">
+                        <label className="form-label" htmlFor="registro-confirmar-password">
+                            Confirmar contraseña
+                        </label>
+                        <input
+                            id="registro-confirmar-password"
+                            type="password"
+                            className="form-input"
+                            placeholder="••••••••"
+                            value={confirmarPassword}
+                            onChange={(e) => setConfirmarPassword(e.target.value)}
+                            disabled={enviando}
+                            autoComplete="new-password"
+                        />
+                    </div>
+
+                    {error && (
+                        <p className="auth-error" role="alert">
+                            {error}
+                        </p>
+                    )}
+
+                    <button
+                        type="submit"
+                        className="btn-primary"
                         disabled={enviando}
-                        autoComplete="email"
-                    />
+                    >
+                        {enviando ? 'Creando cuenta...' : 'Registrarse'}
+                    </button>
+                </form>
+
+                <div className="auth-divider">
+                    <span>o</span>
                 </div>
 
-                <div>
-                    <label htmlFor="registro-password">Contraseña</label>
-                    <input
-                        id="registro-password"
-                        type="password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        disabled={enviando}
-                        autoComplete="new-password"
-                    />
-                </div>
-
-                <div>
-                    <label htmlFor="registro-confirmar-password">Confirmar contraseña</label>
-                    <input
-                        id="registro-confirmar-password"
-                        type="password"
-                        value={confirmarPassword}
-                        onChange={(e) => setConfirmarPassword(e.target.value)}
-                        disabled={enviando}
-                        autoComplete="new-password"
-                    />
-                </div>
-
-                {error && <p role="alert">{error}</p>}
-
-                <button type="submit" disabled={enviando}>
-                    {enviando ? 'Creando cuenta...' : 'Registrarse'}
+                <button
+                    type="button"
+                    className="btn-secondary auth-google-btn"
+                    onClick={manejarGoogle}
+                    disabled={enviando}
+                >
+                    Continuar con Google
                 </button>
-            </form>
 
-            <button type="button" onClick={manejarGoogle} disabled={enviando}>
-                Continuar con Google
-            </button>
-
-            <p>
-                ¿Ya tenés cuenta? <Link to="/login">Iniciá sesión</Link>
-            </p>
+                <p className="auth-footer">
+                    ¿Ya tenés cuenta? <Link to="/login">Iniciá sesión</Link>
+                </p>
+            </section>
         </main>
     );
 }
