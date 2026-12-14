@@ -8,7 +8,12 @@ import { FormularioTarea } from '../componentes/FormularioTarea';
 import { ListaTareas } from '../componentes/ListaTareas';
 import { Sidebar } from '../componentes/Sidebar';
 
-export function Tareas() {
+interface TareasProps {
+    vista?: 'dashboard' | 'tareas';
+}
+
+export function Tareas({ vista = 'dashboard' }: TareasProps) {
+    const esSoloTareas = vista === 'tareas';
     const { usuario } = useAuth();
     const navigate = useNavigate();
 
@@ -95,8 +100,12 @@ export function Tareas() {
             <main className="app-shell">
                 <header className="app-header">
                     <div>
-                        <h1>Hola, {nombreUsuario}</h1>
-                        <p>Organizá tus tareas, prioridades y avances del día.</p>
+                        <h1>{esSoloTareas ? 'Mis tareas' : `Hola, ${nombreUsuario}`}</h1>
+                        <p>
+                            {esSoloTareas
+                                ? 'Consultá, filtrá y gestioná tus tareas pendientes y completadas.'
+                                : 'Organizá tus tareas, prioridades y avances del día.'}
+                        </p>
                     </div>
 
                     <div className="header-actions">
@@ -124,38 +133,42 @@ export function Tareas() {
                     </p>
                 )}
 
-                <section className="dashboard-stats" aria-label="Resumen de tareas">
-                    <article className="stat-card stat-card--total">
-                        <span>Total de tareas</span>
-                        <strong>{estadisticas.total}</strong>
-                    </article>
+                {!esSoloTareas && (
+                    <>
+                        <section className="dashboard-stats" aria-label="Resumen de tareas">
+                            <article className="stat-card stat-card--total">
+                                <span>Total de tareas</span>
+                                <strong>{estadisticas.total}</strong>
+                            </article>
 
-                    <article className="stat-card stat-card--pending">
-                        <span>Pendientes</span>
-                        <strong>{estadisticas.pendientes}</strong>
-                    </article>
+                            <article className="stat-card stat-card--pending">
+                                <span>Pendientes</span>
+                                <strong>{estadisticas.pendientes}</strong>
+                            </article>
 
-                    <article className="stat-card stat-card--done">
-                        <span>Completadas</span>
-                        <strong>{estadisticas.completadas}</strong>
-                    </article>
+                            <article className="stat-card stat-card--done">
+                                <span>Completadas</span>
+                                <strong>{estadisticas.completadas}</strong>
+                            </article>
 
-                    <article className="stat-card stat-card--progress">
-                        <span>Progreso</span>
-                        <strong>{estadisticas.porcentajeCompletado}%</strong>
-                        <div className="progress-track" aria-hidden="true">
-                            <div
-                                className="progress-fill"
-                                style={{ width: `${estadisticas.porcentajeCompletado}%` }}
-                            />
-                        </div>
-                    </article>
-                </section>
+                            <article className="stat-card stat-card--progress">
+                                <span>Progreso</span>
+                                <strong>{estadisticas.porcentajeCompletado}%</strong>
+                                <div className="progress-track" aria-hidden="true">
+                                    <div
+                                        className="progress-fill"
+                                        style={{ width: `${estadisticas.porcentajeCompletado}%` }}
+                                    />
+                                </div>
+                            </article>
+                        </section>
 
-                <section className="task-form-card">
-                    <h2>Nueva tarea</h2>
-                    <FormularioTarea onCrear={agregarTarea} />
-                </section>
+                        <section className="task-form-card">
+                            <h2>Nueva tarea</h2>
+                            <FormularioTarea onCrear={agregarTarea} />
+                        </section>
+                    </>
+                )}
 
                 {error && (
                     <div className="alert-error" role="alert">
@@ -165,7 +178,7 @@ export function Tareas() {
 
                 <section className="task-list-section">
                     <div className="task-list-header">
-                        <h2>Mis tareas</h2>
+                        <h2>{esSoloTareas ? 'Listado de tareas' : 'Mis tareas'}</h2>
 
                         <div className="task-filters">
                             <select

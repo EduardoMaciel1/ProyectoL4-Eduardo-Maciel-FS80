@@ -1,4 +1,5 @@
 
+import { NavLink } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 
 interface SidebarProps {
@@ -27,15 +28,25 @@ export function Sidebar({
                 <span className="sidebar-label">MENÚ PRINCIPAL</span>
 
                 <nav className="sidebar-nav">
-                    <a href="/tareas" className="sidebar-link active">
+                    <NavLink
+                        to="/dashboard"
+                        className={({ isActive }) =>
+                            `sidebar-link${isActive ? ' active' : ''}`
+                        }
+                    >
                         <span>▦</span>
                         Dashboard
-                    </a>
+                    </NavLink>
 
-                    <a href="/tareas" className="sidebar-link">
+                    <NavLink
+                        to="/tareas"
+                        className={({ isActive }) =>
+                            `sidebar-link${isActive ? ' active' : ''}`
+                        }
+                    >
                         <span>✓</span>
                         Mis tareas
-                    </a>
+                    </NavLink>
                 </nav>
             </div>
 

@@ -28,14 +28,22 @@ export function App() {
             }
           />
           <Route
-            path="/tareas"
+            path="/dashboard"
             element={
               <RutaProtegida>
-                <Tareas />
+                <Tareas vista="dashboard" />
               </RutaProtegida>
             }
           />
-          <Route path="*" element={<Navigate to="/tareas" replace />} />
+          <Route
+            path="/tareas"
+            element={
+              <RutaProtegida>
+                <Tareas vista="tareas" />
+              </RutaProtegida>
+            }
+          />
+          <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>

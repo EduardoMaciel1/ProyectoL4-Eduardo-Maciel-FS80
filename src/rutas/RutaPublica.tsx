@@ -10,7 +10,7 @@ export function RutaPublica({ children }: { children: ReactNode }) {
     }
 
     if (usuario) {
-        return <Navigate to="/tareas" replace />;
+        return <Navigate to="/dashboard" replace />;
     }
 
     return <>{children}</>;

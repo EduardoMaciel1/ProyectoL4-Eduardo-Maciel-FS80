@@ -30,7 +30,7 @@ export function Registro() {
         setEnviando(true);
         try {
             await registrarConEmail(email.trim(), password);
-            navigate('/tareas', { replace: true });
+            navigate('/dashboard', { replace: true });
         } catch (err) {
             setError(traducirErrorAuth(err));
         } finally {
@@ -43,7 +43,7 @@ export function Registro() {
         setEnviando(true);
         try {
             await iniciarSesionConGoogle();
-            navigate('/tareas', { replace: true });
+            navigate('/dashboard', { replace: true });
         } catch (err) {
             setError(traducirErrorAuth(err));
         } finally {

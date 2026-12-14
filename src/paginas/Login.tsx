@@ -24,7 +24,7 @@ export function Login() {
         setEnviando(true);
         try {
             await iniciarSesionConEmail(email.trim(), password);
-            navigate('/tareas', { replace: true });
+            navigate('/dashboard', { replace: true });
         } catch (err) {
             setError(traducirErrorAuth(err));
         } finally {
@@ -37,7 +37,7 @@ export function Login() {
         setEnviando(true);
         try {
             await iniciarSesionConGoogle();
-            navigate('/tareas', { replace: true });
+            navigate('/dashboard', { replace: true });
         } catch (err) {
             setError(traducirErrorAuth(err));
         } finally {
