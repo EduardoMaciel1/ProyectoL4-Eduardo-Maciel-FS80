@@ -9,6 +9,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/dashboard",
+      "destination": "/index.html"
+    },
+    {
       "source": "/tareas",
       "destination": "/index.html"
     }
