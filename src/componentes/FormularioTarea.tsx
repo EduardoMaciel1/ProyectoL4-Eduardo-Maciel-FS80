@@ -1,6 +1,11 @@
 
 import { useState, type FormEvent } from 'react';
 import type { NuevaTarea, Prioridad } from '../tipos/tareas';
+import {
+    obtenerFechaMaxima,
+    obtenerFechaMinima,
+    validarFechaVencimiento,
+} from '../utilidades/validacionesFecha';
 
 interface FormularioTareaProps {
     onCrear: (datos: NuevaTarea) => Promise<void>;
@@ -20,6 +25,12 @@ export function FormularioTarea({ onCrear }: FormularioTareaProps) {
 
         if (!titulo.trim()) {
             setErrorLocal('El título de la tarea es obligatorio.');
+            return;
+        }
+
+        const errorFecha = validarFechaVencimiento(fechaVencimiento || null);
+        if (errorFecha) {
+            setErrorLocal(errorFecha);
             return;
         }
 
@@ -103,6 +114,8 @@ export function FormularioTarea({ onCrear }: FormularioTareaProps) {
                         id="tarea-vencimiento"
                         className="form-input"
                         type="date"
+                        min={obtenerFechaMinima()}
+                        max={obtenerFechaMaxima()}
                         value={fechaVencimiento}
                         onChange={(e) => setFechaVencimiento(e.target.value)}
                         disabled={enviando}

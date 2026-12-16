@@ -7,6 +7,7 @@ import { enviarResumenTareas } from '../servicios/resumenTareasServicio';
 import { FormularioTarea } from '../componentes/FormularioTarea';
 import { ListaTareas } from '../componentes/ListaTareas';
 import { Sidebar } from '../componentes/Sidebar';
+import { BannerVerificacionEmail } from '../componentes/BannerVerificacionEmail';
 
 interface TareasProps {
     vista?: 'dashboard' | 'tareas';
@@ -14,7 +15,7 @@ interface TareasProps {
 
 export function Tareas({ vista = 'dashboard' }: TareasProps) {
     const esSoloTareas = vista === 'tareas';
-    const { usuario } = useAuth();
+    const { usuario, emailVerificado, recargarEstadoUsuario } = useAuth();
     const navigate = useNavigate();
 
     const [tema, setTema] = useState<'claro' | 'oscuro'>(() => {
@@ -131,6 +132,13 @@ export function Tareas({ vista = 'dashboard' }: TareasProps) {
                     >
                         {mensajeResumen}
                     </p>
+                )}
+
+                {usuario && !emailVerificado && (
+                    <BannerVerificacionEmail
+                        usuario={usuario}
+                        onRecargarEstado={recargarEstadoUsuario}
+                    />
                 )}
 
                 {!esSoloTareas && (

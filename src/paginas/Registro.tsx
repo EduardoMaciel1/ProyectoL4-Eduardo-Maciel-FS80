@@ -1,6 +1,10 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { registrarConEmail, iniciarSesionConGoogle } from '../servicios/authServicio';
+import {
+    registrarConEmail,
+    iniciarSesionConGoogle,
+    enviarVerificacionEmail,
+} from '../servicios/authServicio';
 import { validarDatosAuth } from '../utilidades/validacionesAuth';
 import { traducirErrorAuth } from '../utilidades/erroresAuth';
 
@@ -29,7 +33,12 @@ export function Registro() {
 
         setEnviando(true);
         try {
-            await registrarConEmail(email.trim(), password);
+            const credencial = await registrarConEmail(email.trim(), password);
+            try {
+                await enviarVerificacionEmail(credencial.user);
+            } catch {
+                // El usuario puede reenviar la verificación desde el panel principal
+            }
             navigate('/dashboard', { replace: true });
         } catch (err) {
             setError(traducirErrorAuth(err));

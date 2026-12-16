@@ -39,4 +39,20 @@ describe('FormularioTarea', () => {
         expect(inputTitulo).toHaveValue('');
         expect(inputDescripcion).toHaveValue('');
     });
+
+    it('rechaza fechas fuera de rango como año 3000 y no llama a onCrear', async () => {
+        const user = userEvent.setup();
+        const onCrear = vi.fn().mockResolvedValue(undefined);
+
+        render(<FormularioTarea onCrear={onCrear} />);
+
+        await user.type(screen.getByLabelText(/título/i), 'Tarea con fecha inválida');
+        await user.type(screen.getByLabelText(/fecha de vencimiento/i), '3000-01-01');
+        await user.click(screen.getByRole('button', { name: /agregar tarea/i }));
+
+        expect(screen.getByRole('alert')).toHaveTextContent(
+            'La fecha de vencimiento no puede superar el'
+        );
+        expect(onCrear).not.toHaveBeenCalled();
+    });
 });

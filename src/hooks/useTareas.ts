@@ -13,6 +13,7 @@ import type {
     Prioridad,
     Tarea,
 } from '../tipos/tareas';
+import { validarFechaVencimiento } from '../utilidades/validacionesFecha';
 
 export type FiltroTareas = 'todas' | 'pendientes' | 'completadas';
 
@@ -96,6 +97,12 @@ export function useTareas(usuarioId: string | undefined) {
     async function agregarTarea(datos: NuevaTarea) {
         if (!usuarioId) return;
 
+        const errorFecha = validarFechaVencimiento(datos.fechaVencimiento);
+        if (errorFecha) {
+            setError(errorFecha);
+            return;
+        }
+
         setError(null);
 
         try {
@@ -161,6 +168,12 @@ export function useTareas(usuarioId: string | undefined) {
         tareaId: string,
         fechaVencimiento: string | null
     ) {
+        const errorFecha = validarFechaVencimiento(fechaVencimiento);
+        if (errorFecha) {
+            setError(errorFecha);
+            return;
+        }
+
         setError(null);
 
         try {

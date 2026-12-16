@@ -20,6 +20,10 @@ import {
 import { CSS } from '@dnd-kit/utilities';
 
 import type { Prioridad, Tarea } from '../tipos/tareas';
+import {
+    obtenerFechaMaxima,
+    obtenerFechaMinima,
+} from '../utilidades/validacionesFecha';
 
 interface ListaTareasProps {
     tareas: Tarea[];
@@ -200,6 +204,8 @@ function TareaOrdenable({
                             <input
                                 className="form-input"
                                 type="date"
+                                min={obtenerFechaMinima()}
+                                max={obtenerFechaMaxima()}
                                 value={tarea.fechaVencimiento ?? ''}
                                 onChange={(e) =>
                                     onActualizarFechaVencimiento(
